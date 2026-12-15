@@ -1,12 +1,12 @@
 ---
 name: implement
-description: Use for implementing requested features, fixes, and refactors. Guidelines for code structure, dependencies, validation, review and documentation. Use when the user types "Implement".
+description: Use for implementing requested code changes. Contains guidelines for code structure, dependencies, validation, review and documentation. Use when given "go ahead" instructions like "Implement".
 ---
 
-- Implement the requested code changes, following the code guidelines and external library guidelines and documents editing guidelines.
-- Clarify unresolved requirements or consequential tradeoffs; resolve routine implementation choices from project conventions.
+- Build the requested behavior using the code guidelines and external library guidelines and documents editing guidelines.
+- Carry forward agreed ownership, scope and verification. Resolve routine details from project conventions.
+- If implementation exposes a requirement that changes the agreed design, use [architect](../architect/SKILL.md) to bring that decision back to the user.
 - If new dependencies are justified, also use the dependency-hygiene skill if available.
-- If the task requires exploring architectural alternatives, also use the improve-codebase-architecture skill.
 - Before choosing tests, consult the test-suite-strategy skill for risk assessment and test-level selection; necessary new coverage does not require deleting an existing test.
 - Run required and relevant checks; use the code-review skill on the task's diff and affected integrations; fix actionable in-scope findings and rerun affected checks. Report any remaining blockers.
 
@@ -16,8 +16,8 @@ description: Use for implementing requested features, fixes, and refactors. Guid
 
 - Focused code edits: Only apply focused code edits, necessary for the task. Do not delete other unrelated comments. Do not apply fixes unrelated to the task, instead you can mention findings in your response.
 - No quick fixes, workarounds or hacks: if not specifically asked for. Align with the PRDs in this project (read them, probably under docs/prds/) and their intended architecture and requirements. If you really need to solve the immediate problem, mention it in your response and explain why it is necessary and how it deviates from the PRDs and the ideal long term solution.
-- Keep codebase size and complexity at a minimum: Explain non-obvious abstractions, dependencies, and tradeoffs in the response. Evaluate first if an existing pattern, helper, module, dependency, or library can be reused or extended to solve the problem. Prefer deep modules with small, generalized interfaces, high locality and minimal coupling. Before finishing, apply a deletion test to each new abstraction, mapping, and transformation: remove it or reuse existing machinery if required behavior survives; retain it only for a concrete requirement.
-- Comments and docstrings: Prefer self-explanatory code. Use concise comments or docstrings for non-obvious intent, invariants, and contracts; put change history in the PR or conversation.
+- Keep complexity low. For each new mechanism, identify what required behavior would be lost if it were removed. Prefer reusing, extending or consolidating the existing owner when it can provide that behavior. Keep interfaces small and explain consequential tradeoffs to the user.
+- Comments and docstrings: Prefer self-explanatory code. Use a line or two for non-obvious intent, invariants or contracts. Keep change history in the PR or conversation.
 
 ### External Libraries
 

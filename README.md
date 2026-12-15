@@ -9,15 +9,14 @@ The goal is to address every step of the SDLC with processes that work for me an
 1. [/write-env-setup](skills/write-env-setup/SKILL.md): create or repair the repository bootstrap script. [/setup-env](skills/setup-env/SKILL.md): start the full local stack and verify it end to end.
 2. [AGENTS.md](http://agents.md) at root -> Table of contents and overview of the project with pointers to docs + Gates for every step, e.g. Run tests after every change.
 3. [/dependency-hygiene](skills/dependency-hygiene/SKILL.md): so that every new feature starts with updated and audited deps (+ run tests and user testing)
-4. [/plan-new-feature](skills/plan-new-feature/SKILL.md) + First rough and lazy description (often voice dictated brain dump rambling)
-5. [/grill-me](skills/grill-me/SKILL.md): clarification questions + discuss options + back and forth
-6. [/write-prd](skills/write-prd/SKILL.md): create PRD specs from grilling conversation content
-7. Get external docs: Read the docs/skills from the external libraries (e.g. ssh supabase.sh)
-8. Create other specs & docs: ARDs, implementation plans, architecture explanations, usage examples and feature descriptions. [/write-html-diagram](skills/write-html-diagram/SKILL.md) produces standalone architecture and flow diagrams.
-9. "Create implementation plan from PRD with architecture concepts according to [/improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md)"
-10. [/implement](skills/implement/SKILL.md): implement according to the specs and [/code-guidelines](skills/code-guidelines/SKILL.md). Also references test and deps skills
+4. [/grill-me](skills/grill-me/SKILL.md): First rough and lazy description (often voice dictated brain dump rambling) + clarification questions + discuss options + back and forth
+5. [/write-prd](skills/write-prd/SKILL.md): create PRD specs from grilling conversation content
+6. Get external docs: Read the docs/skills from the external libraries (e.g. ssh supabase.sh)
+7. Create other specs & docs: ARDs, implementation plans, architecture explanations, usage examples and feature descriptions. [/write-html-diagram](skills/write-html-diagram/SKILL.md) produces standalone architecture and flow diagrams.
+8. [/architect](skills/architect/SKILL.md): "Create high level implementation plan according to PRD and architecture concepts like [/improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md)"
+10. [/implement](skills/implement/SKILL.md): implement according to the specs and guidelines for code, dependencies, validation, review and documentation. Also references test and deps skills
 11. [/gap-analysis](skills/gap-analysis/SKILL.md): Gives itemized overview of PRD vs implementation.
-12. "Did you implement everything according to spec already? If not, please implement the missing parts according to the specs and [/code-guidelines](skills/code-guidelines/SKILL.md)"
+12. "Did you implement everything already? If not, implement the missing parts."
 13. [/handoff](skills/handoff/SKILL.md): If a separate feature or todo pops up it creates necessary context for a fresh session to continue the work there without polluting the current conversation.
 14. Edit & Re-Run prompts: I make heavy use of this via the UI to keep the conversation clean and focused on the current task.
 15. [/deslop](skills/deslop/SKILL.md) + [/improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) + [/improve](https://github.com/shadcn/improve) (from shadcn/improve)
@@ -37,8 +36,8 @@ The goal is to address every step of the SDLC with processes that work for me an
 ## Notes
 
 The core workflow essentially is:
-implement → PR → forge → improve-forge-results
-while most of the other skills are for every now and then..
+grill-me -> write-prd -> architect -> implement → PR → forge → improve-forge-results
+while most of the other skills are for every now and then.
 
 For operational convenience i seperate implementation from test-fixing PRs, because:
 - using the adversarial advantage
