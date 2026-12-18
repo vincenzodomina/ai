@@ -41,10 +41,9 @@ work is still needed or when dropping is a borderline call.
    recorded handle (task ID, PID after checking its command line, DB/branch
    name) — never by port, process name, or pattern. Leave shared data,
    unhandled items, and user-owned dirty worktree files untouched and note
-   them. In T3 Code, call `unwatch_pull_request` if watching.
-4. **Settle:** If every close and comment succeeded, call `t3_thread_organize`
-   with `settle` as your last tool call when in T3 Code, then post a brief
-   receipt. On any failure, report the blocker and leave the thread unsettled.
+   them.
+
+On any failure, report the blocker and leave the thread unsettled.
 
 ## 2B. CONTINUE — modernize and ELI5
 
